@@ -1,0 +1,29 @@
+# Oliskey Canva Academy
+A six-stage graphic design learning platform for children, with exactly 18 practical assignments and two roles: Student and Teacher.
+
+## Stack
+- Next.js App Router
+- Neon PostgreSQL + Prisma
+- Vercel private Blob storage for student design uploads
+- Signed, HTTP-only session cookies
+
+## Local setup
+1. Install Node.js 20 or newer.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env` and fill in the values.
+4. Create a Neon PostgreSQL database and set `DATABASE_URL` to its pooled connection string.
+5. Set a random `AUTH_SECRET` (at least 32 characters) and a private `TEACHER_SETUP_CODE`.
+6. Run `npx prisma db push`.
+7. Run `npm run dev`.
+
+## Vercel setup
+Add `DATABASE_URL`, `AUTH_SECRET`, and `TEACHER_SETUP_CODE` to the Vercel project's Production, Preview and Development environments. Connect a private Vercel Blob store and ensure `BLOB_READ_WRITE_TOKEN` is present. Deploy after environment variables are saved.
+
+## First login
+Use Create account → Teacher once, with the private `TEACHER_SETUP_CODE`. The first teacher creates class codes in the Teacher dashboard. Students register using a class code. Only Student and Teacher roles exist.
+
+## Marking
+The teacher marks seven criteria: creativity (25), colour and contrast (15), typography (15), layout and alignment (15), message and purpose (15), originality (10), presentation and neatness (5). The pass mark is 75/100. All three assignments in a stage must be approved before the next stage unlocks.
+
+## Upload safety
+Only PNG, JPG, WEBP and PDF files up to 4 MB are accepted. Files are stored in a private Blob store. Access is checked against the signed-in student or teacher's submission record.
