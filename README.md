@@ -27,3 +27,13 @@ The teacher marks seven criteria: creativity (25), colour and contrast (15), typ
 
 ## Upload safety
 Only PNG, JPG, WEBP and PDF files up to 4 MB are accepted. Files are stored in a private Blob store. Access is checked against the signed-in student or teacher's submission record.
+
+## Neon database connection
+1. Create a free PostgreSQL project at https://console.neon.tech/.
+2. In Neon, copy the pooled connection string. It should begin with `postgresql://` and include `sslmode=require`.
+3. In Vercel, open the `oliskey-canva-academy` project → Settings → Environment Variables.
+4. Add a variable named `DATABASE_URL` with that connection string for Production, Preview and Development.
+5. Redeploy the project. The build runs `prisma db push` automatically when `DATABASE_URL` exists, creating the academy tables.
+6. Never commit the connection string to GitHub or paste it into public messages.
+
+The academy's private Vercel Blob store and `BLOB_READ_WRITE_TOKEN` are already connected. `AUTH_SECRET` and `TEACHER_SETUP_CODE` are also stored as encrypted Vercel environment variables.
