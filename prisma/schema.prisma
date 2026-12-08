@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  role         Role          @default(STUDENT)
+  className    String?
+  createdAt    DateTime      @default(now())
+  submissions  Submission[]
+  reviewed     Submission[]  @relation("ReviewedBy")
+}
+
+enum Role {
+  STUDENT
+  TEACHER
+}
+
+model ClassCode {
+  id        String   @id @default(cuid())
+  code      String   @unique
+  className String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model Submission {
+  id          String           @id @default(cuid())
+  userId      String
+  assignment  Int
+  fileUrl     String
+  fileName    String
+  projectUrl  String?
+  reflection  String
+  status      SubmissionStatus @default(PENDING)
+  score       Int?
+  rubric      Json?
+  feedback    String?
+  correction  String?
+  reviewedBy  String?
+  reviewedAt  DateTime?
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  teacher     User?            @relation("ReviewedBy", fields: [reviewedBy], references: [id])
+  @@unique([userId, assignment])
+  @@index([status, createdAt])
+}
+
+enum SubmissionStatus {
+  PENDING
+  NEEDS_CORRECTION
+  APPROVED
+}
