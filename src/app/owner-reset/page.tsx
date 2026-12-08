@@ -1,10 +1,10 @@
 "use client";
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 
 export default function OwnerPasswordReset() {
-  const params = useSearchParams();
-  const token = params.get("token") || "";
+  const [token, setToken] = useState("");
+  useEffect(() => { setToken(new URLSearchParams(window.location.search).get("token") || ""); }, []);
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [message, setMessage] = useState("");
