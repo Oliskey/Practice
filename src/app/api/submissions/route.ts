@@ -8,7 +8,7 @@ export async function GET(){
  if(!user)return NextResponse.json({error:"Sign in first."},{status:401});
  if(user.role==="TEACHER"){
   const rows=await db.submission.findMany({include:{user:{select:{id:true,name:true,email:true,className:true}}},orderBy:{createdAt:"desc"}});
-  return NextResponse.json({submissions:rows,students:await db.user.count({where:{role:"STUDENT"}})});
+  const students=await db.user.findMany({where:{role:"STUDENT"},select:{id:true,name:true,email:true,className:true,submissions:{select:{assignment:true,status:true}}},orderBy:{name:"asc"}});const progress=students.map(s=>({id:s.id,name:s.name,email:s.email,className:s.className,approved:s.submissions.filter(x=>x.status==="APPROVED").length,submitted:s.submissions.length}));return NextResponse.json({submissions:rows,students:progress});
  }
  const rows=await db.submission.findMany({where:{userId:user.id},orderBy:{assignment:"asc"}});
  const approved=new Set(rows.filter(x=>x.status==="APPROVED").map(x=>x.assignment));
