@@ -854,3 +854,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 /* Fair marking guidance and six-item mobile navigation */
 .rubric-guidance{margin:8px 0 14px;padding:12px 14px;border-left:3px solid #4b7de5;border-radius:0 10px 10px 0;background:#f1f5ff;color:#52627b;font-size:11px;line-height:1.6}
 @media(max-width:720px){.academy-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding:6px 4px}.academy-nav button{font-size:9px;min-width:0;padding:5px 1px}.academy-nav button span{font-size:18px}}
+
+
+.upload-preview{display:grid;gap:9px;margin:4px 0 14px;padding:12px;border:1px solid #dce6f7;border-radius:14px;background:#f6f9ff}
+.upload-preview>span{font-size:9px;letter-spacing:.12em;font-weight:900;color:#315fe0}
+.upload-preview img{display:block;max-width:100%;max-height:420px;width:auto;height:auto;object-fit:contain;justify-self:center;border-radius:9px;background:#fff;box-shadow:0 6px 20px rgba(24,44,84,.1)}
+.upload-pdf-note{padding:10px 12px;border-radius:10px;background:#f2f5fa;color:#64728a;font-size:11px}
