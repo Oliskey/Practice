@@ -9,6 +9,13 @@ export async function POST(req: Request) {
     const body = await req.json();
     const classCodeId = String(body.classCodeId || "");
     if (!classCodeId) return NextResponse.json({ error: "Choose your class." }, { status: 400 });
+    if (user.classCodeId && user.classCodeId !== classCodeId) {
+      const current = await db.classCode.findFirst({
+        where: { id: user.classCodeId, active: true },
+        select: { id: true }
+      });
+      if (current) return NextResponse.json({ error: "You already belong to an active class. Ask your teacher if you need to change it." }, { status: 409 });
+    }
     const code = await db.classCode.findFirst({
       where: { id: classCodeId, active: true, teacherId: { not: null } },
       select: { id: true, className: true, teacher: { select: { name: true } } }
