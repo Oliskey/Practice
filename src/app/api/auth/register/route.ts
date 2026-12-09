@@ -25,7 +25,7 @@ export async function POST(req: Request) {
     if (!role) {
       return NextResponse.json({ error: "Choose Student or Teacher." }, { status: 400 });
     }
-    if (name.length < 2 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || password.length < 8) {
+    if (name.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 8) {
       return NextResponse.json({ error: "Enter your name, a valid email and a password with at least 8 characters." }, { status: 400 });
     }
 
