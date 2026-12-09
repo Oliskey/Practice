@@ -20,6 +20,7 @@ model User {
   createdAt    DateTime      @default(now())
   submissions  Submission[]
   reviewed     Submission[]  @relation("ReviewedBy")
+  examAttempts ExamAttempt[]
 }
 
 enum Role {
@@ -66,4 +67,18 @@ enum SubmissionStatus {
   PENDING
   NEEDS_CORRECTION
   APPROVED
+}
+
+
+model ExamAttempt {
+  id         String   @id @default(cuid())
+  userId     String
+  answers    Json
+  score      Int
+  total      Int
+  percentage Int
+  passed     Boolean
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, createdAt])
 }
