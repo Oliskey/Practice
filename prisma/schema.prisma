@@ -14,6 +14,9 @@ model User {
   passwordHash String
   role         Role          @default(STUDENT)
   className    String?
+  classCodeId  String?
+  classCode    ClassCode?    @relation("ClassCodeStudents", fields: [classCodeId], references: [id])
+  ownedClassCodes ClassCode[] @relation("ClassCodeOwner")
   createdAt    DateTime      @default(now())
   submissions  Submission[]
   reviewed     Submission[]  @relation("ReviewedBy")
@@ -29,7 +32,11 @@ model ClassCode {
   code      String   @unique
   className String
   active    Boolean  @default(true)
+  teacherId String?
+  teacher   User?    @relation("ClassCodeOwner", fields: [teacherId], references: [id])
+  students  User[]   @relation("ClassCodeStudents")
   createdAt DateTime @default(now())
+  @@index([teacherId, active])
 }
 
 model Submission {
