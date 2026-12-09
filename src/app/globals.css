@@ -677,3 +677,201 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
  .teacher-hero,.teacher-panel,.teacher-nav button{animation:none!important;transition:none!important}
 }
+
+
+/* Teacher dashboard: vivid cards, polished depth and calm motion */
+.teacher-home .teacher-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(118deg,#10234c 0%,#174bb2 58%,#3479ed 100%);
+  border:1px solid #2d5db5;border-radius:24px;padding:30px 34px;
+  box-shadow:0 18px 42px rgba(24,67,151,.18);
+}
+.teacher-home .teacher-hero:before,.teacher-home .teacher-hero:after{
+  content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
+}
+.teacher-home .teacher-hero:before{width:250px;height:250px;right:8%;top:-155px;background:rgba(255,255,255,.13);filter:blur(1px)}
+.teacher-home .teacher-hero:after{width:170px;height:170px;right:25%;bottom:-125px;background:rgba(96,221,255,.18);filter:blur(2px)}
+.teacher-home .teacher-hero h2{color:#fff;max-width:560px;font-size:clamp(23px,3vw,34px);letter-spacing:-.045em}
+.teacher-home .teacher-hero p{color:rgba(255,255,255,.78);max-width:540px}
+.teacher-home .teacher-hero-kicker{color:#a9d5ff}
+.teacher-home .teacher-hero-mark{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(4,16,45,.16);backdrop-filter:blur(12px)}
+.teacher-stats{gap:15px;margin:20px 0 22px}
+.teacher-stats article{
+  position:relative;isolation:isolate;overflow:hidden;display:grid;gap:7px;
+  min-height:145px;padding:19px 20px;border:1px solid transparent;border-radius:18px;
+  box-shadow:0 9px 25px rgba(24,42,79,.07);
+  transition:transform .24s ease,box-shadow .24s ease,filter .24s ease;
+}
+.teacher-stats article:after{content:"";position:absolute;z-index:-1;width:120px;height:120px;border-radius:50%;right:-35px;top:-45px;background:rgba(255,255,255,.23)}
+.teacher-stats article:nth-child(1){background:linear-gradient(135deg,#e5efff,#cbdcff);border-color:#c8d9ff;color:#183e91}
+.teacher-stats article:nth-child(2){background:linear-gradient(135deg,#fff1d9,#ffdda0);border-color:#ffe0a9;color:#88520a}
+.teacher-stats article:nth-child(3){background:linear-gradient(135deg,#dcf8eb,#b8eed4);border-color:#c1efd9;color:#126b4a}
+.teacher-stats article small,.teacher-stats article>span:last-child{color:inherit;opacity:.78}
+.teacher-stats article b{font:800 34px Manrope,sans-serif;color:inherit;letter-spacing:-.04em}
+.teacher-stats .teacher-stat-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.62);font-size:17px}
+.teacher-stats article:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(24,42,79,.13);filter:saturate(1.08)}
+.teacher-home .teacher-panel,.teacher-page .teacher-panel{
+  border:1px solid #e2e9f4;border-radius:19px;
+  box-shadow:0 8px 28px rgba(24,42,79,.045);
+  transition:box-shadow .22s ease,border-color .22s ease;
+}
+.teacher-home .teacher-panel:hover,.teacher-page .teacher-panel:hover{border-color:#cbd8ef;box-shadow:0 13px 34px rgba(24,42,79,.075)}
+.teacher-home .teacher-section-heading h2,.teacher-page-intro h1{letter-spacing:-.035em}
+.teacher-home .teacher-priority{border-top:3px solid #f0b34d}
+.teacher-home .teacher-panel:not(.teacher-priority){border-top:3px solid #4e83e8}
+.teacher-page-intro{padding:8px 0 5px}
+.teacher-filter-summary span{border-radius:999px;background:#edf3ff;color:#214da7;padding:9px 13px;font-weight:800}
+.teacher-filter-summary span:nth-child(2){background:#fff2dd;color:#935a0c}
+.teacher-filter-summary span:nth-child(3){background:#e6f7ee;color:#16734f}
+.teacher-page .submission-row{transition:background .18s ease,padding .18s ease;border-radius:12px;padding:14px 10px}
+.teacher-page .submission-row:hover{background:#f7f9ff;padding-left:14px;padding-right:14px}
+.teacher-page .student-progress-row{transition:background .18s ease;border-radius:10px;padding-left:8px;padding-right:8px}
+.teacher-page .student-progress-row:hover{background:#f7f9ff}
+.teacher-nav{backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35)}
+.teacher-nav button{transition:color .2s ease,background .2s ease,transform .2s ease}
+.teacher-nav button:active{transform:scale(.96)}
+.teacher-home .teacher-hero,.teacher-home .teacher-stats article,.teacher-home .teacher-panel,
+.teacher-page-intro,.teacher-filter-summary,.teacher-page .teacher-panel{
+  animation:teacher-rise .55s cubic-bezier(.2,.75,.25,1) both;
+}
+.teacher-home .teacher-stats article:nth-child(2){animation-delay:70ms}
+.teacher-home .teacher-stats article:nth-child(3){animation-delay:140ms}
+.teacher-home .teacher-priority{animation-delay:120ms}
+.teacher-home .teacher-panel:last-child{animation-delay:190ms}
+.teacher-page .teacher-panel{animation-delay:90ms}
+@keyframes teacher-rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.student-class-banner{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0;
+  padding:11px 15px;border:1px solid #dce8ff;border-radius:13px;
+  background:linear-gradient(100deg,#edf4ff,#f5f8ff);color:#183c83;
+}
+.student-class-banner>span{font-size:9px;letter-spacing:.14em;font-weight:900;color:#5573ae}
+.student-class-banner>b{font-size:13px}
+.student-class-banner>small{margin-left:auto;color:#637594;font-size:11px}
+@media(max-width:720px){
+ .teacher-home .teacher-hero{padding:23px 20px;border-radius:19px}
+ .teacher-home .teacher-hero-mark{right:17px;top:18px}
+ .teacher-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .teacher-stats article{min-height:126px;padding:14px;border-radius:15px}
+ .teacher-stats article b{font-size:28px}
+ .teacher-stats article>span:last-child{font-size:10px}
+ .teacher-home .teacher-panel,.teacher-page .teacher-panel{padding:16px}
+ .student-class-banner{gap:7px;padding:10px 12px}
+ .student-class-banner>small{width:100%;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .teacher-home .teacher-hero,.teacher-home .teacher-stats article,.teacher-home .teacher-panel,
+ .teacher-page-intro,.teacher-filter-summary,.teacher-page .teacher-panel{animation:none!important}
+ .teacher-stats article,.teacher-home .teacher-panel,.teacher-page .teacher-panel,
+ .teacher-page .submission-row,.teacher-page .student-progress-row,.teacher-nav button{transition:none!important}
+}
+
+
+/* Stage reference examples */
+.stage-example{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.88fr);align-items:center;gap:22px;padding:20px 22px;margin:18px 0;border:1px solid #dfe7f4;border-radius:19px;background:linear-gradient(115deg,#f7f9ff,#fff 62%);box-shadow:0 9px 24px rgba(22,43,84,.045)}
+.stage-example-copy .eyebrow{font-size:9px;letter-spacing:.15em;color:#315fe0;font-weight:900}
+.stage-example-copy h3{margin:8px 0;font:800 18px/1.25 Manrope,sans-serif;color:#192b4b;letter-spacing:-.025em}
+.stage-example-copy p{margin:0 0 10px;color:#52627b;font-size:12px;line-height:1.6}
+.stage-example-copy small{display:block;color:#8792a4;font-size:10px;line-height:1.55}
+.stage-art{display:grid;place-items:center;min-height:190px;padding:8px;border-radius:15px;background:radial-gradient(circle at 50% 45%,#fff 0%,#edf2fc 75%)}
+.stage-art svg{display:block;width:min(100%,340px);height:auto;filter:drop-shadow(0 8px 13px rgba(28,47,83,.12))}
+.compare-note{margin:8px 0 12px;color:#687791;font-size:12px;line-height:1.6}
+/* Final graphic design CBT */
+.final-exam-page{display:grid;gap:18px;padding-bottom:36px}
+.exam-lock-card,.exam-start-card,.exam-result-card{padding:24px;border:1px solid #e1e8f4;border-radius:20px;background:#fff;box-shadow:0 12px 30px rgba(20,42,84,.055)}
+.exam-lock-card{display:grid;justify-items:start;gap:12px;background:linear-gradient(120deg,#f1f5ff,#fff)}
+.exam-lock-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#e3ecff;color:#315fe0;font-size:23px}
+.exam-lock-card h2,.exam-start-card h2,.exam-result-card h2{margin:0;font:800 21px Manrope,sans-serif;color:#1a2d50}
+.exam-lock-card p,.exam-start-card p,.exam-result-card p{margin:0;color:#687791;font-size:13px;line-height:1.65}
+.exam-lock-card small{color:#78869d;font-size:11px}
+.exam-progress{height:9px;width:100%;max-width:430px;border-radius:20px;background:#e6ebf4;overflow:hidden}
+.exam-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#315fe0,#63a7ff)}
+.exam-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.exam-facts>div{display:grid;gap:4px;padding:15px;border-radius:14px;background:#f2f6ff}
+.exam-facts b{font:800 25px Manrope;color:#2457d6}
+.exam-facts small{font-size:10px;color:#74829a}
+.exam-start-card{display:grid;gap:15px}
+.exam-stage-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.exam-stage-list>div{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #e8edf5;border-radius:12px}
+.exam-stage-list>div>span{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#edf2ff;color:#315fe0;font-size:10px;font-weight:900}
+.exam-stage-list b{font-size:12px;color:#203253}
+.exam-stage-list small{margin-left:auto;font-size:10px;color:#8490a4}
+.exam-running-bar{position:sticky;top:8px;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border:1px solid #dce6fb;border-radius:14px;background:rgba(247,250,255,.94);backdrop-filter:blur(15px);color:#244a9b;font-size:10px;font-weight:900;letter-spacing:.1em}
+.exam-running-bar b{font:800 16px Manrope;color:#1b3159;letter-spacing:0}
+.exam-running-bar .time-warning{color:#c34d42}
+.exam-stage-section{display:grid;gap:11px}
+.exam-stage-heading{display:flex;align-items:center;justify-content:space-between;padding:4px 2px}
+.exam-stage-heading h2{margin:0;font:800 18px Manrope;color:#1b2d4d}
+.exam-stage-heading span{font-size:10px;color:#78869d}
+.exam-question-card{padding:18px;border:1px solid #e4eaf4;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(23,44,82,.035);animation:teacher-rise .3s ease both}
+.exam-question-number{display:block;margin-bottom:8px;color:#315fe0;font-size:9px;font-weight:900;letter-spacing:.13em}
+.exam-question-card h3,.exam-review-item h3{margin:0 0 14px;font:700 14px/1.5 Manrope,sans-serif;color:#1c2e4f}
+.exam-options{display:grid;gap:8px}
+.exam-options label{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid #e6ebf4;border-radius:11px;background:#fff;color:#53627b;font-size:12px;line-height:1.5;cursor:pointer;transition:background .15s,border-color .15s}
+.exam-options label.chosen{border-color:#7b9aeb;background:#f0f5ff;color:#1d438f}
+.exam-options input{margin:2px 0 0;accent-color:#315fe0}
+.exam-options label>span{font-weight:900;color:#315fe0}
+.exam-submit-bar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid #dce5f5;border-radius:15px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);box-shadow:0 9px 24px rgba(20,42,84,.09)}
+.exam-submit-bar>span{font-size:11px;font-weight:800;color:#53627b}
+.exam-result-card{display:grid;justify-items:center;text-align:center;gap:10px}
+.exam-result-card.passed{background:linear-gradient(135deg,#e9f9f0,#fff)}
+.exam-result-card.not-passed{background:linear-gradient(135deg,#fff5e9,#fff)}
+.exam-result-card .eyebrow{font-size:9px;letter-spacing:.14em;color:#315fe0;font-weight:900}
+.exam-score{font:900 54px Manrope;letter-spacing:-.06em;color:#2457d6}
+.exam-result-card.passed .exam-score{color:#16865c}
+.exam-review{display:grid;gap:11px}
+.exam-review>h2{margin:0;font:800 20px Manrope;color:#1a2d50}
+.exam-review>p{margin:0;color:#74829a;font-size:12px}
+.exam-review-item{padding:15px;border:1px solid #e5eaf3;border-radius:14px;background:#fff}
+.exam-review-item.correct{border-left:4px solid #21a36d}
+.exam-review-item.incorrect{border-left:4px solid #e19b40}
+.exam-review-item p{margin:5px 0;color:#53627b;font-size:12px;line-height:1.5}
+.exam-review-item small{display:block;margin-top:9px;color:#7b879b;font-size:11px;line-height:1.6}
+.exam-history{display:grid;gap:9px;padding:17px;border:1px solid #e5eaf3;border-radius:16px;background:#fff}
+.exam-history h2{margin:0;font:800 16px Manrope;color:#1a2d50}
+.exam-history>div{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #eef1f6}
+.exam-history>div span{font-size:11px;color:#7a879c}
+.exam-history>div b{margin-left:auto;font:800 15px Manrope;color:#2457d6}
+.exam-history>div small{font-size:10px;color:#78869d}
+@media(max-width:720px){
+ .stage-example{grid-template-columns:1fr;gap:9px;padding:16px;border-radius:16px}
+ .stage-example-copy h3{font-size:16px}
+ .stage-art{min-height:160px}
+ .exam-lock-card,.exam-start-card,.exam-result-card{padding:18px}
+ .exam-stage-list{grid-template-columns:1fr}
+ .exam-facts{gap:7px}
+ .exam-facts>div{padding:11px 8px}
+ .exam-facts b{font-size:21px}
+ .exam-question-card{padding:15px}
+ .exam-options label{font-size:11px;padding:10px}
+ .exam-submit-bar{bottom:calc(68px + env(safe-area-inset-bottom))}
+ .exam-submit-bar button{min-height:43px;padding:10px 12px;font-size:11px}
+ .exam-running-bar{top:5px}
+}
+@media(prefers-reduced-motion:reduce){.exam-question-card{animation:none!important}.exam-options label{transition:none!important}}
+
+
+/* Fair marking guidance and six-item mobile navigation */
+.rubric-guidance{margin:8px 0 14px;padding:12px 14px;border-left:3px solid #4b7de5;border-radius:0 10px 10px 0;background:#f1f5ff;color:#52627b;font-size:11px;line-height:1.6}
+@media(max-width:720px){.academy-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding:6px 4px}.academy-nav button{font-size:9px;min-width:0;padding:5px 1px}.academy-nav button span{font-size:18px}}
+
+
+.upload-preview{display:grid;gap:9px;margin:4px 0 14px;padding:12px;border:1px solid #dce6f7;border-radius:14px;background:#f6f9ff}
+.upload-preview>span{font-size:9px;letter-spacing:.12em;font-weight:900;color:#315fe0}
+.upload-preview img{display:block;max-width:100%;max-height:420px;width:auto;height:auto;object-fit:contain;justify-self:center;border-radius:9px;background:#fff;box-shadow:0 6px 20px rgba(24,44,84,.1)}
+.upload-pdf-note{padding:10px 12px;border-radius:10px;background:#f2f5fa;color:#64728a;font-size:11px}
+
+
+/* Accessible show/hide password control */
+.password-field{position:relative;display:block;width:100%}
+.password-field input{width:100%;padding-right:68px!important}
+.password-field .password-visibility{position:absolute;right:10px;top:50%;transform:translateY(-50%);min-height:32px;padding:5px 9px;border:0;border-radius:8px;background:#edf2fb;color:#3157a4;font-size:11px;font-weight:800;cursor:pointer}
+.password-field .password-visibility:focus-visible{outline:2px solid #3157d5;outline-offset:2px}
+
+
+/* Google sign-in */
+.google-signin{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:48px;padding:12px 16px;border:1px solid #dce3ee;border-radius:11px;background:#fff;color:#26354f;font-size:13px;font-weight:800;transition:background .18s,border-color .18s,box-shadow .18s}
+.google-signin:hover{background:#f8faff;border-color:#b9c9e8;box-shadow:0 5px 16px rgba(26,52,98,.07)}
+.google-signin svg{width:19px;height:19px;flex:0 0 19px}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:17px 0;color:#8994a7;font-size:10px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:#e8edf4}

@@ -14,9 +14,13 @@ model User {
   passwordHash String
   role         Role          @default(STUDENT)
   className    String?
+  classCodeId  String?
+  classCode    ClassCode?    @relation("ClassCodeStudents", fields: [classCodeId], references: [id])
+  ownedClassCodes ClassCode[] @relation("ClassCodeOwner")
   createdAt    DateTime      @default(now())
   submissions  Submission[]
   reviewed     Submission[]  @relation("ReviewedBy")
+  examAttempts ExamAttempt[]
 }
 
 enum Role {
@@ -29,7 +33,11 @@ model ClassCode {
   code      String   @unique
   className String
   active    Boolean  @default(true)
+  teacherId String?
+  teacher   User?    @relation("ClassCodeOwner", fields: [teacherId], references: [id])
+  students  User[]   @relation("ClassCodeStudents")
   createdAt DateTime @default(now())
+  @@index([teacherId, active])
 }
 
 model Submission {
@@ -59,4 +67,18 @@ enum SubmissionStatus {
   PENDING
   NEEDS_CORRECTION
   APPROVED
+}
+
+
+model ExamAttempt {
+  id         String   @id @default(cuid())
+  userId     String
+  answers    Json
+  score      Int
+  total      Int
+  percentage Int
+  passed     Boolean
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, createdAt])
 }
