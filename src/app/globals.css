@@ -149,3 +149,281 @@
 .practical-actions .canva-link{display:inline-flex;align-items:center;min-height:43px;padding:10px 15px;border-radius:10px;background:#2457d6;color:#fff;font-size:12px;font-weight:800}
 .practical-actions p{font-size:11px;line-height:1.55;color:#697993;margin:10px 0 0}
 @media(max-width:600px){.practical-challenge{padding:18px 15px;border-radius:16px}.practical-challenge h3{font-size:18px}.practical-intro{font-size:12px}.practical-checklist li{font-size:12px}.practical-actions .canva-link{width:100%;justify-content:center}}
+
+
+/* OLISKEY Academy — Liquid Glass + interaction refinement */
+:root{
+  --navy:#0b1730;
+  --blue:#245be8;
+  --ink:#15233d;
+  --muted:#66758f;
+  --line:#e3eaf5;
+  --paper:#f4f7fc;
+  --glass:rgba(255,255,255,.72);
+  --glass-edge:rgba(255,255,255,.86);
+  --glass-shadow:0 14px 38px rgba(20,39,78,.10),inset 0 1px 0 rgba(255,255,255,.88);
+}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{
+  background:
+    radial-gradient(ellipse at 7% 0%,rgba(75,126,255,.12),transparent 32rem),
+    radial-gradient(ellipse at 95% 18%,rgba(92,168,210,.10),transparent 28rem),
+    linear-gradient(180deg,#f7f9fe 0%,#f2f6fc 100%);
+  color:var(--ink);
+}
+.app-shell{max-width:1480px;padding-inline:clamp(16px,3.5vw,48px)}
+.topbar{
+  position:sticky;top:0;z-index:40;
+  height:76px;margin-inline:calc(clamp(16px,3.5vw,48px)*-1);
+  padding-inline:clamp(16px,3.5vw,48px);
+  background:rgba(248,250,255,.76);
+  border:1px solid rgba(255,255,255,.82);
+  border-top:0;border-radius:0 0 22px 22px;
+  box-shadow:0 9px 28px rgba(23,43,83,.07),inset 0 1px 0 rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(24px) saturate(165%);
+  backdrop-filter:blur(24px) saturate(165%);
+}
+.topbar:after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.42),transparent 38%,rgba(255,255,255,.12));
+}
+.brand{position:relative;z-index:1;letter-spacing:.02em}
+.brand span{color:#3765d8}
+.top-user{position:relative;z-index:1}
+.avatar{background:linear-gradient(145deg,#e9f0ff,#dce7ff);border:1px solid #fff;box-shadow:0 3px 10px rgba(36,87,214,.12)}
+.quiet,.outline,.primary,.continue-button,.guide-trigger,.task-link,.stage-card,.mobile-app-nav a{
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .22s cubic-bezier(.2,.8,.2,1),background-color .22s ease,border-color .22s ease,box-shadow .22s ease,color .22s ease,filter .22s ease;
+}
+.quiet:hover{color:var(--blue);background:rgba(36,91,232,.07);border-radius:9px}
+.quiet:active,.outline:active,.primary:active,.continue-button:active,.guide-trigger:active{transform:scale(.97)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid rgba(36,91,232,.38);outline-offset:3px;
+}
+.welcome{padding-top:42px}
+.welcome h1{color:#101e3a;letter-spacing:-.055em}
+.progress-card{
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(255,255,255,.92);
+  border-radius:18px;
+  box-shadow:var(--glass-shadow);
+  -webkit-backdrop-filter:blur(18px) saturate(150%);
+  backdrop-filter:blur(18px) saturate(150%);
+}
+.progress-track i{background:linear-gradient(90deg,#2859df,#53a1f4);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+/* Keep the dashboard focused on the next lesson and course progress. */
+.student-stat-grid{display:none!important}
+.continue-card{
+  background:
+    radial-gradient(circle at 82% 12%,rgba(94,166,255,.26),transparent 18rem),
+    linear-gradient(118deg,#0c1d3d 0%,#163d7d 58%,#245be8 100%);
+  border:1px solid rgba(255,255,255,.17);
+  box-shadow:0 22px 48px rgba(20,49,105,.18),inset 0 1px 0 rgba(255,255,255,.18);
+  isolation:isolate;
+}
+.continue-card:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:linear-gradient(110deg,rgba(255,255,255,.08),transparent 42%,rgba(255,255,255,.06));
+}
+.continue-button{color:#15356d;box-shadow:0 8px 22px rgba(4,16,45,.22)}
+.continue-button:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(4,16,45,.28)}
+.continue-button span{transition:transform .2s ease}
+.continue-button:hover span{transform:translateX(4px)}
+.continue-art span{box-shadow:0 18px 35px rgba(4,13,43,.22),inset 0 1px 0 rgba(255,255,255,.34)}
+.learning-heading{padding-top:8px}
+.learning-heading h2{color:#122342}
+.learning-count{background:#e8efff;color:#214fbd;border:1px solid #d9e5ff}
+.stage-card{
+  background:rgba(255,255,255,.84);
+  border:1px solid rgba(224,232,245,.9);
+  box-shadow:0 7px 22px rgba(24,47,91,.045);
+  overflow:hidden;
+}
+.stage-card:after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(135deg,rgba(255,255,255,.55),transparent 55%);
+  transition:opacity .22s ease;
+}
+.stage-card:hover:not(.locked){transform:translateY(-4px);box-shadow:0 15px 30px rgba(27,57,113,.11);border-color:#a9bff4}
+.stage-card:hover:not(.locked):after{opacity:1}
+.stage-card.active{background:linear-gradient(150deg,#f5f8ff,#eaf1ff);border-color:#8eabf2;box-shadow:0 10px 25px rgba(49,95,224,.12)}
+.task-sidebar{
+  background:rgba(255,255,255,.78);
+  border:1px solid rgba(255,255,255,.94);
+  box-shadow:0 12px 32px rgba(20,39,78,.07),inset 0 1px 0 rgba(255,255,255,.9);
+  -webkit-backdrop-filter:blur(18px) saturate(145%);
+  backdrop-filter:blur(18px) saturate(145%);
+}
+.task-link{min-height:40px;border:1px solid transparent}
+.task-link:hover:not(:disabled){background:#f2f6ff;color:#1c4ec7;transform:translateX(2px)}
+.task-link.active{background:linear-gradient(100deg,#eaf1ff,#f5f8ff);border-color:#dce7ff;color:#1749c7;box-shadow:inset 3px 0 #3266e8}
+.lesson{
+  border:1px solid rgba(225,233,246,.95);
+  border-radius:22px;
+  box-shadow:0 14px 36px rgba(20,39,78,.065);
+}
+.lesson-meta{gap:12px;flex-wrap:wrap}
+.lesson-heading-row h2{color:#102143;letter-spacing:-.05em}
+.lesson-number-pill{background:linear-gradient(145deg,#e9f0ff,#f5f8ff);color:#2457d6;border:1px solid #dce7ff}
+.lesson-block h3{color:#182a4b}
+.brief,.practical-challenge{
+  background:linear-gradient(145deg,#f4f7ff,#fff 76%);
+  border-color:#dce6fb;
+  box-shadow:0 10px 28px rgba(35,79,165,.055);
+}
+.practical-challenge h3{color:#142a50}
+.canva-link,.practical-actions .canva-link{
+  background:linear-gradient(110deg,#2457d6,#3279eb);
+  color:#fff;border-radius:12px;
+  box-shadow:0 7px 17px rgba(36,87,214,.18);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+.canva-link:hover,.practical-actions .canva-link:hover{transform:translateY(-2px);box-shadow:0 11px 22px rgba(36,87,214,.23);filter:saturate(1.08)}
+.primary{background:linear-gradient(110deg,#2457d6,#3479ed);box-shadow:0 7px 17px rgba(36,87,214,.18)}
+.primary:hover:not(:disabled){background:linear-gradient(110deg,#1949c5,#286de0);transform:translateY(-1px);box-shadow:0 10px 22px rgba(36,87,214,.24)}
+.outline{background:rgba(255,255,255,.82);border-color:#d8e2f2}
+.outline:hover:not(:disabled){background:#f3f7ff;border-color:#a9bdf0;color:#1949bd}
+.submit-box{border-top-color:#e7edf7}
+.upload-field{background:linear-gradient(145deg,#f8faff,#fff);border-color:#a9bdf0;transition:border-color .2s ease,background .2s ease,transform .2s ease}
+.upload-field:hover{border-color:#4775e3;background:#f1f6ff}
+.teacher-panel,.teacher-stats div{border-color:#e5ebf5;box-shadow:0 9px 28px rgba(20,39,78,.045)}
+.submission-row{transition:background .2s ease}
+.submission-row:hover{background:#f8faff}
+.mobile-app-nav{
+  background:rgba(246,249,255,.76);
+  border:1px solid rgba(255,255,255,.92);
+  box-shadow:0 14px 38px rgba(15,34,72,.18),inset 0 1px 0 rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(28px) saturate(175%);
+  backdrop-filter:blur(28px) saturate(175%);
+}
+.mobile-app-nav a{position:relative;border-radius:12px;min-height:44px}
+.mobile-app-nav a:hover{background:rgba(36,91,232,.07)}
+.mobile-app-nav a:active{transform:scale(.94)}
+.mobile-app-nav a.mobile-nav-active{color:#1f57d5;background:rgba(222,233,255,.62)}
+.mobile-app-nav a.mobile-nav-active:before{
+  content:"";position:absolute;top:1px;left:50%;width:18px;height:3px;border-radius:9px;
+  transform:translateX(-50%);background:#3268e8;
+}
+.notice{border:1px solid #dce7ff;background:rgba(237,243,255,.88);border-radius:13px}
+.loading{animation:soft-pulse 1.35s ease-in-out infinite}
+.welcome,.student-overview,.stage-grid,.workspace,.teacher-panel,.teacher-stats{
+  animation:academy-enter .52s cubic-bezier(.2,.75,.25,1) both;
+}
+.student-overview{animation-delay:.06s}.stage-grid{animation-delay:.12s}.workspace{animation-delay:.18s}
+@keyframes academy-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes soft-pulse{50%{opacity:.55}}
+@media(max-width:900px){
+  .topbar{height:68px}
+  .welcome{padding-top:30px}
+  .task-sidebar{background:rgba(255,255,255,.88)}
+}
+@media(max-width:600px){
+  .app-shell{padding-inline:14px}
+  .topbar{margin-inline:-14px;padding-inline:14px;border-radius:0 0 17px 17px;height:64px}
+  .brand{font-size:14px;gap:7px}.brand span{font-size:8px;padding-left:7px}
+  .top-user{gap:7px}.top-user>span:nth-child(2){max-width:112px}.top-user b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.top-user small{font-size:9px}
+  .top-user .quiet{font-size:10px;padding:7px}
+  .welcome{align-items:flex-start;flex-direction:column;gap:16px;padding:26px 0 19px}
+  .welcome h1{font-size:28px}
+  .progress-card{width:100%;padding:14px 16px}
+  .continue-card{min-height:172px}
+  .continue-art{opacity:.5}
+  .stage-grid{margin-bottom:18px}
+  .lesson{box-shadow:0 8px 24px rgba(20,39,78,.055)}
+  .mobile-app-nav{left:10px;right:10px;bottom:8px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+
+/* Final responsive and route-state refinements */
+.auth-shell{
+  background:
+    radial-gradient(ellipse at 12% 12%,rgba(64,112,232,.16),transparent 28rem),
+    radial-gradient(ellipse at 88% 86%,rgba(80,164,205,.12),transparent 25rem),
+    #f4f7fc;
+}
+.auth-card{
+  border-color:rgba(255,255,255,.94);
+  border-radius:26px;
+  box-shadow:0 24px 70px rgba(19,42,88,.10),inset 0 1px 0 #fff;
+}
+.auth-card h1{color:#102143;letter-spacing:-.055em}
+.switcher{background:#eef2fa}
+.switcher .selected{box-shadow:0 3px 10px rgba(21,38,74,.10)}
+.guide-backdrop{z-index:80}
+.modal-backdrop{z-index:90;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.guide-dialog{box-shadow:0 32px 100px rgba(4,16,44,.32),inset 0 1px 0 #fff}
+.review-modal{border:1px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 24px 80px rgba(4,16,44,.24)}
+.modal-close{transition:transform .18s ease,background .18s ease}
+.modal-close:hover{background:#e7edfa;transform:rotate(90deg)}
+.teacher-stats div{background:rgba(255,255,255,.9)}
+.student-progress-row{border-bottom:1px solid #edf1f7}
+@media(max-width:600px){
+  .top-user>span:nth-child(2),.top-user .quiet{display:none}
+  .topbar{gap:10px}
+  .guide-trigger{min-height:40px;padding:8px 10px;font-size:10px}
+  .guide-trigger span{font-size:14px}
+  .guide-backdrop{padding:10px}
+  .guide-dialog{max-height:calc(100dvh - 20px);padding:18px 16px 14px;border-radius:20px}
+  .modal-backdrop{padding:10px}
+  .review-modal{max-height:calc(100dvh - 20px);padding:22px 16px}
+}
+@media(max-width:380px){
+  .brand span{display:none}
+  .brand{font-size:15px}
+  .topbar{gap:7px}
+}
+
+
+/* Student learning progression: submission unlocks the next lesson without waiting for marking. */
+.learning-heading p{max-width:560px}
+.stage-grid{scrollbar-width:none}
+.stage-grid::-webkit-scrollbar{display:none}
+@media(max-width:720px){
+ .stage-grid{
+  display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  scroll-padding-inline:14px;gap:12px;padding:3px 14px 14px;
+  margin-inline:-15px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+ }
+ .stage-card{flex:0 0 min(78vw,270px);min-height:142px;scroll-snap-align:start}
+ .stage-card:focus-visible{outline-offset:-3px}
+ .stage-foot{font-size:11px}
+ .lesson-navigation{position:sticky;bottom:82px;z-index:12;background:rgba(247,250,255,.78);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:10px;box-shadow:0 10px 28px rgba(17,38,82,.12)}
+ .lesson-navigation button{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ .stage-card,.lesson-navigation,.mobile-app-nav{transition:none!important;scroll-behavior:auto!important}
+}
+
+
+/* Colorful, easy-to-scan lesson cards */
+.stage-grid{gap:14px}
+.stage-card{position:relative;isolation:isolate;overflow:hidden;min-height:154px;padding:19px;border:1px solid rgba(255,255,255,.72);border-radius:22px;text-align:left;box-shadow:0 10px 26px rgba(28,53,105,.08);transition:transform .22s ease,box-shadow .22s ease}
+.stage-card:nth-child(6n+1){background:linear-gradient(135deg,#e8f1ff,#cfe0ff);color:#173d79}
+.stage-card:nth-child(6n+2){background:linear-gradient(135deg,#e7fbf4,#c8f2e3);color:#155b48}
+.stage-card:nth-child(6n+3){background:linear-gradient(135deg,#fff3df,#ffe0b5);color:#81420e}
+.stage-card:nth-child(6n+4){background:linear-gradient(135deg,#f4eaff,#e5d3ff);color:#56308b}
+.stage-card:nth-child(6n+5){background:linear-gradient(135deg,#ffe9ef,#ffd1de);color:#8c3151}
+.stage-card:nth-child(6n){background:linear-gradient(135deg,#e5f7ff,#c9edff);color:#14516c}
+.stage-card:after{content:"";position:absolute;z-index:-1;width:120px;height:120px;right:-28px;bottom:-48px;border-radius:50%;background:rgba(255,255,255,.42)}
+.stage-card:hover:not(.locked){transform:translateY(-4px);box-shadow:0 16px 34px rgba(28,53,105,.14)}
+.stage-card.active{outline:3px solid rgba(49,105,220,.48);outline-offset:2px}
+.stage-card.locked{filter:saturate(.45);opacity:.7}
+.stage-number{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.7);font-weight:800}
+.stage-card b{display:block;margin:13px 0 5px;font-size:16px}
+.stage-card small{display:block;line-height:1.45;max-width:28ch}
+.stage-foot{display:block;margin-top:14px;font-size:11px;font-weight:800}
+.task-link{display:flex!important;align-items:center;gap:10px;width:100%!important;max-width:none!important;min-height:54px;margin:6px 0!important;padding:10px 12px!important;border:1px solid #e5eaf3!important;border-radius:15px!important;background:linear-gradient(110deg,#f4f7ff,#fff)!important;color:#25334b!important;text-align:left;box-shadow:0 3px 10px rgba(31,50,84,.04);transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.task-link:nth-of-type(3n+1){background:linear-gradient(110deg,#edf4ff,#fff)!important}
+.task-link:nth-of-type(3n+2){background:linear-gradient(110deg,#eafaf4,#fff)!important}
+.task-link:nth-of-type(3n){background:linear-gradient(110deg,#fff4e8,#fff)!important}
+.task-link>span{display:grid;place-items:center;flex:0 0 32px;height:32px;border-radius:10px;background:#fff;color:#3169dc;font-weight:800;box-shadow:0 2px 8px rgba(30,60,120,.09)}
+.task-link:hover:not(:disabled){transform:translateX(3px);border-color:#9bb8f4!important;box-shadow:0 8px 18px rgba(31,50,84,.09)}
+.task-link.active{border:2px solid #477ce0!important;background:linear-gradient(110deg,#e7efff,#fff)!important;box-shadow:0 8px 20px rgba(49,105,220,.12)}
+.task-link:disabled{opacity:.48;filter:grayscale(.35)}
+#top,#learning-path,#lesson-workspace,#submit-work{scroll-margin-top:96px}
+@media(max-width:720px){.stage-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stage-card{min-height:148px;padding:14px;border-radius:18px}.stage-card b{font-size:14px}.task-link{min-height:58px!important;padding:10px!important;border-radius:14px!important}.mobile-app-nav a{min-width:0;flex:1}.mobile-app-nav a span{display:block;font-size:18px;line-height:1.1}.mobile-app-nav a{font-size:10px}.mobile-app-nav{z-index:80;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}}
+@media(prefers-reduced-motion:reduce){.stage-card,.task-link{transition:none!important}}
