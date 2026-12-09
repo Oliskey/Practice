@@ -860,3 +860,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .upload-preview>span{font-size:9px;letter-spacing:.12em;font-weight:900;color:#315fe0}
 .upload-preview img{display:block;max-width:100%;max-height:420px;width:auto;height:auto;object-fit:contain;justify-self:center;border-radius:9px;background:#fff;box-shadow:0 6px 20px rgba(24,44,84,.1)}
 .upload-pdf-note{padding:10px 12px;border-radius:10px;background:#f2f5fa;color:#64728a;font-size:11px}
+
+
+/* Accessible show/hide password control */
+.password-field{position:relative;display:block;width:100%}
+.password-field input{width:100%;padding-right:68px!important}
+.password-field .password-visibility{position:absolute;right:10px;top:50%;transform:translateY(-50%);min-height:32px;padding:5px 9px;border:0;border-radius:8px;background:#edf2fb;color:#3157a4;font-size:11px;font-weight:800;cursor:pointer}
+.password-field .password-visibility:focus-visible{outline:2px solid #3157d5;outline-offset:2px}
