@@ -65,11 +65,7 @@ export default function Login() {
                 <button type="button" className={role === "TEACHER" ? "selected" : ""} onClick={() => setRole("TEACHER")}>Teacher</button>
               </div>
 
-              {role === "STUDENT" ? (
-                <label>Class code <span className="muted">(optional)</span>
-                  <input value={form.classCode} onChange={e => setForm({ ...form, classCode: e.target.value.toUpperCase() })} placeholder="Enter a code from your teacher" />
-                </label>
-              ) : (
+              {role === "TEACHER" && (
                 <label>Teacher access code
                   <input required type="password" value={form.setupCode} onChange={e => setForm({ ...form, setupCode: e.target.value })} placeholder="Ask the academy owner" autoComplete="off" />
                 </label>
@@ -95,7 +91,7 @@ export default function Login() {
           {mode === "login"
             ? "Use the email and password linked to your account."
             : role === "STUDENT"
-              ? "Students can join with a class code, or leave it blank and join a class later."
+              ? "Create your account without a class code. You will be asked to choose your class after 10 minutes."
               : "Teacher accounts need a private access code from the academy owner."}
         </p>
       </div>
