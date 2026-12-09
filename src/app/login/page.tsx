@@ -12,6 +12,7 @@ export default function Login() {
   const [form, setForm] = useState({ name: "", email: "", password: "", classCode: "", setupCode: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -37,6 +38,7 @@ export default function Login() {
   function changeMode(nextMode: "login" | "register") {
     setMode(nextMode);
     setError("");
+    setShowPassword(false);
   }
 
   return (
@@ -77,7 +79,12 @@ export default function Login() {
             <input required type="email" value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="you@example.com" autoComplete="email" />
           </label>
           <label>Password
-            <input required minLength={8} type="password" value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} placeholder="At least 8 characters" autoComplete={mode === "login" ? "current-password" : "new-password"} />
+            <span className="password-field">
+              <input required minLength={8} type={showPassword ? "text" : "password"} value={form.password} onChange={e => setForm({ ...form, password: e.target.value })} placeholder="At least 8 characters" autoComplete={mode === "login" ? "current-password" : "new-password"} />
+              <button className="password-visibility" type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </span>
           </label>
 
           {mode === "login" && <div className="forgot-row"><a href="/forgot-password">Forgot password?</a></div>}
