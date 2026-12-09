@@ -1,4 +1,4 @@
-export type Task = { id:number; title:string; level:string; summary:string; objectives:string[]; steps:string[]; brief:string; requirements:string[]; reflection:string };
+export type Task = { id:number; title:string; level:string; summary:string; objectives:string[]; steps:string[]; brief:string; requirements:string[]; reflection:string; estimatedMinutes:number };
 const rawStages: { name:string; tagline:string; tasks:[string,string,string[],string[],string,string[]][] }[] = [
 { name:"Beginner", tagline:"Get comfortable with Canva", tasks:[
 ["Meet Canva", "Learn what Canva is and how to open a design.", ["Find your way around Canva","Choose the right design size"], ["Open Canva and sign in.","Choose Create a design.","Pick Poster.","Look around the editor: templates, elements, text and uploads.","Rename your design: My First Poster."], "Create a simple welcome poster for your classroom.", ["Use one clear title","Add one picture or illustration","Use 2–3 colours","Keep words easy to read"]],
@@ -31,6 +31,6 @@ const rawStages: { name:string; tagline:string; tasks:[string,string,string[],st
 ["Portfolio presentation", "A portfolio is a collection of your best work.", ["Choose strong examples","Explain your design choices"], ["Choose your best 4 designs.","Place them into a presentation.","Add a title to each design.","Write one sentence about the goal of each design.","Finish with what you learned as a designer."], "Present a mini portfolio of your best work.", ["Include 4 designs","Add a short note for each","Use a matching presentation style","Check spelling and page order"]]
 ]}
  ];
-export const stages = rawStages.map((stage,si)=>({...stage,index:si+1,tasks:stage.tasks.map((t,ti)=>({id:si*3+ti+1,title:t[0],level:stage.name,summary:t[1],objectives:t[2],steps:t[3],brief:t[4],requirements:t[5],reflection:"What part of your design are you most proud of? What would you improve next time?"}))}));
+export const stages = rawStages.map((stage,si)=>({...stage,index:si+1,tasks:stage.tasks.map((t,ti)=>({id:si*3+ti+1,title:t[0],level:stage.name,summary:t[1],objectives:t[2],steps:t[3],brief:t[4],requirements:t[5],reflection:"What part of your design are you most proud of? What would you improve next time?",estimatedMinutes:[20,25,25][ti]}))}));
 export const tasks: Task[] = stages.flatMap(s=>s.tasks);
 export const rubric = [{key:"creativity",label:"Creativity",max:25},{key:"colour",label:"Colour and contrast",max:15},{key:"type",label:"Typography",max:15},{key:"layout",label:"Layout and alignment",max:15},{key:"purpose",label:"Message and purpose",max:15},{key:"originality",label:"Originality",max:10},{key:"presentation",label:"Presentation and neatness",max:5}];
