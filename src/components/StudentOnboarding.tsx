@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { stages } from "@/lib/course";
 
 const GUIDE_KEY = "oliskey-canva-academy-guide-v1";
@@ -9,6 +9,8 @@ export default function StudentOnboarding({ unlocked, onStart }: { unlocked: boo
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState(0);
   const [selectedStage, setSelectedStage] = useState(0);
+  const dialogRef = useRef<HTMLElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     try {
@@ -17,6 +19,36 @@ export default function StudentOnboarding({ unlocked, onStart }: { unlocked: boo
       setOpen(true);
     }
   }, []);
+
+  useEffect(() => {
+    if (!open) {
+      triggerRef.current?.focus();
+      return;
+    }
+    const dialog = dialogRef.current;
+    const first = dialog?.querySelector<HTMLElement>("button:not(:disabled)");
+    first?.focus();
+    function handleKeys(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeGuide();
+      }
+      if (event.key !== "Tab" || !dialog) return;
+      const items = Array.from(dialog.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'));
+      if (!items.length) return;
+      const firstItem = items[0];
+      const lastItem = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === firstItem) {
+        event.preventDefault();
+        lastItem.focus();
+      } else if (!event.shiftKey && document.activeElement === lastItem) {
+        event.preventDefault();
+        firstItem.focus();
+      }
+    }
+    document.addEventListener("keydown", handleKeys);
+    return () => document.removeEventListener("keydown", handleKeys);
+  }, [open]);
 
   const firstAvailable = Math.max(0, unlocked.findIndex(Boolean));
   const activeStage = unlocked[selectedStage] ? selectedStage : firstAvailable;
@@ -33,11 +65,11 @@ export default function StudentOnboarding({ unlocked, onStart }: { unlocked: boo
   }
 
   return <>
-    <button className="guide-trigger" type="button" onClick={() => { setStep(0); setOpen(true); }}>
+    <button ref={triggerRef} className="guide-trigger" type="button" onClick={() => { setStep(0); setOpen(true); }}>
       <span aria-hidden="true">✦</span> How it works
     </button>
     {open && <div className="guide-backdrop">
-      <section className="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+      <section ref={dialogRef} className="guide-dialog" role="dialog" aria-modal="true" aria-labelledby="guide-title">
         <div className="guide-topline"><span>OLISKEY CANVA ACADEMY</span><button type="button" className="guide-skip" onClick={closeGuide}>Skip guide</button></div>
         <div className="guide-progress" aria-label={`Step ${step + 1} of 3`}>
           {[0,1,2].map((item) => <span key={item} className={item <= step ? "active" : ""}/>)}
