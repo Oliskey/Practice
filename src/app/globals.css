@@ -491,3 +491,19 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(min-width:721px){.app-shell{padding-bottom:30px}.academy-nav{margin-top:18px}}
 @media(max-width:380px){.stages-page .stage-card{min-height:165px;padding:12px}.academy-nav button{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.academy-page{animation:none}}
+
+
+/* Stronger lesson tiles and page-specific colour accents */
+.lessons-page .task-group{padding:12px;border-radius:18px;background:#f1f5ff;border:1px solid #dce7ff;margin-bottom:13px}
+.lessons-page .task-group:nth-child(2n){background:#edfff9;border-color:#c7f4e4}
+.lessons-page .task-group:nth-child(3n){background:#fff6e8;border-color:#ffe2b4}
+.lessons-page .task-group-title{color:#173a82;font-weight:950}
+.lessons-page .task-link{background:#fff!important;border:1px solid #cddcff!important;color:#17346f!important;box-shadow:0 3px 9px rgba(24,62,140,.07)}
+.lessons-page .task-link:nth-of-type(3n+2){border-color:#b9ecda!important;color:#075d49!important}
+.lessons-page .task-link:nth-of-type(3n){border-color:#ffd49a!important;color:#824100!important}
+.lessons-page .task-link.active{background:linear-gradient(110deg,#1558e8,#3985ff)!important;border-color:#1558e8!important;color:#fff!important;box-shadow:0 8px 18px rgba(21,88,232,.24)}
+.lessons-page .task-link.active>span{background:rgba(255,255,255,.2);color:#fff}
+.lessons-page .lesson{border-color:#cbdcff;box-shadow:0 12px 30px rgba(22,66,150,.09)}
+.submit-page .upload-field{background:linear-gradient(120deg,#e9f2ff,#f7fbff);border:2px dashed #5590ff}
+.submit-page .submit-box input:focus,.submit-page .submit-box textarea:focus{border-color:#2369f2;box-shadow:0 0 0 3px rgba(35,105,242,.13)}
+@media(max-width:720px){.lessons-page .task-group{flex:0 0 230px}.lessons-page .task-link{min-height:45px!important}}
