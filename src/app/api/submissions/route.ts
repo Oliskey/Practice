@@ -162,7 +162,7 @@ export async function POST(req: Request) {
     };
     const submission = await db.submission.upsert({
       where: { userId_assignment: { userId: user.id, assignment } },
-      create: { userId: user.id, assignment, userId: user.id, ...data },
+      create: { userId: user.id, assignment, ...data },
       update: data
     });
     return NextResponse.json({
