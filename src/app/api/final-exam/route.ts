@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     const body = await req.json();
     const answers = body.answers && typeof body.answers === "object" ? body.answers : {};
     const score = finalExamQuestions.reduce((sum, question) =>
-      sum + (Number(answers[question.id]) === question.answer ? 1 : 0), 0);
+      sum + (String(answers[question.id] ?? "") === question.options[question.answer] ? 1 : 0), 0);
     const total = finalExamQuestions.length;
     const percentage = Math.round((score / total) * 100);
     const passed = percentage >= 75;
@@ -56,7 +56,7 @@ export async function POST(req: Request) {
       options: question.options, correctAnswer: question.answer,
       selectedAnswer: Number(answers[question.id] ?? -1),
       explanation: question.explanation,
-      correct: Number(answers[question.id]) === question.answer
+      correct: String(answers[question.id] ?? "") === question.options[question.answer]
     }));
     return NextResponse.json({ attempt, review });
   } catch {
