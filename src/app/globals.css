@@ -765,3 +765,87 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .teacher-stats article,.teacher-home .teacher-panel,.teacher-page .teacher-panel,
  .teacher-page .submission-row,.teacher-page .student-progress-row,.teacher-nav button{transition:none!important}
 }
+
+
+/* Stage reference examples */
+.stage-example{display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.88fr);align-items:center;gap:22px;padding:20px 22px;margin:18px 0;border:1px solid #dfe7f4;border-radius:19px;background:linear-gradient(115deg,#f7f9ff,#fff 62%);box-shadow:0 9px 24px rgba(22,43,84,.045)}
+.stage-example-copy .eyebrow{font-size:9px;letter-spacing:.15em;color:#315fe0;font-weight:900}
+.stage-example-copy h3{margin:8px 0;font:800 18px/1.25 Manrope,sans-serif;color:#192b4b;letter-spacing:-.025em}
+.stage-example-copy p{margin:0 0 10px;color:#52627b;font-size:12px;line-height:1.6}
+.stage-example-copy small{display:block;color:#8792a4;font-size:10px;line-height:1.55}
+.stage-art{display:grid;place-items:center;min-height:190px;padding:8px;border-radius:15px;background:radial-gradient(circle at 50% 45%,#fff 0%,#edf2fc 75%)}
+.stage-art svg{display:block;width:min(100%,340px);height:auto;filter:drop-shadow(0 8px 13px rgba(28,47,83,.12))}
+.compare-note{margin:8px 0 12px;color:#687791;font-size:12px;line-height:1.6}
+/* Final graphic design CBT */
+.final-exam-page{display:grid;gap:18px;padding-bottom:36px}
+.exam-lock-card,.exam-start-card,.exam-result-card{padding:24px;border:1px solid #e1e8f4;border-radius:20px;background:#fff;box-shadow:0 12px 30px rgba(20,42,84,.055)}
+.exam-lock-card{display:grid;justify-items:start;gap:12px;background:linear-gradient(120deg,#f1f5ff,#fff)}
+.exam-lock-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:#e3ecff;color:#315fe0;font-size:23px}
+.exam-lock-card h2,.exam-start-card h2,.exam-result-card h2{margin:0;font:800 21px Manrope,sans-serif;color:#1a2d50}
+.exam-lock-card p,.exam-start-card p,.exam-result-card p{margin:0;color:#687791;font-size:13px;line-height:1.65}
+.exam-lock-card small{color:#78869d;font-size:11px}
+.exam-progress{height:9px;width:100%;max-width:430px;border-radius:20px;background:#e6ebf4;overflow:hidden}
+.exam-progress i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#315fe0,#63a7ff)}
+.exam-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px}
+.exam-facts>div{display:grid;gap:4px;padding:15px;border-radius:14px;background:#f2f6ff}
+.exam-facts b{font:800 25px Manrope;color:#2457d6}
+.exam-facts small{font-size:10px;color:#74829a}
+.exam-start-card{display:grid;gap:15px}
+.exam-stage-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.exam-stage-list>div{display:flex;align-items:center;gap:10px;padding:11px;border:1px solid #e8edf5;border-radius:12px}
+.exam-stage-list>div>span{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:#edf2ff;color:#315fe0;font-size:10px;font-weight:900}
+.exam-stage-list b{font-size:12px;color:#203253}
+.exam-stage-list small{margin-left:auto;font-size:10px;color:#8490a4}
+.exam-running-bar{position:sticky;top:8px;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:13px 16px;border:1px solid #dce6fb;border-radius:14px;background:rgba(247,250,255,.94);backdrop-filter:blur(15px);color:#244a9b;font-size:10px;font-weight:900;letter-spacing:.1em}
+.exam-running-bar b{font:800 16px Manrope;color:#1b3159;letter-spacing:0}
+.exam-running-bar .time-warning{color:#c34d42}
+.exam-stage-section{display:grid;gap:11px}
+.exam-stage-heading{display:flex;align-items:center;justify-content:space-between;padding:4px 2px}
+.exam-stage-heading h2{margin:0;font:800 18px Manrope;color:#1b2d4d}
+.exam-stage-heading span{font-size:10px;color:#78869d}
+.exam-question-card{padding:18px;border:1px solid #e4eaf4;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(23,44,82,.035);animation:teacher-rise .3s ease both}
+.exam-question-number{display:block;margin-bottom:8px;color:#315fe0;font-size:9px;font-weight:900;letter-spacing:.13em}
+.exam-question-card h3,.exam-review-item h3{margin:0 0 14px;font:700 14px/1.5 Manrope,sans-serif;color:#1c2e4f}
+.exam-options{display:grid;gap:8px}
+.exam-options label{display:flex;align-items:flex-start;gap:10px;padding:11px 12px;border:1px solid #e6ebf4;border-radius:11px;background:#fff;color:#53627b;font-size:12px;line-height:1.5;cursor:pointer;transition:background .15s,border-color .15s}
+.exam-options label.chosen{border-color:#7b9aeb;background:#f0f5ff;color:#1d438f}
+.exam-options input{margin:2px 0 0;accent-color:#315fe0}
+.exam-options label>span{font-weight:900;color:#315fe0}
+.exam-submit-bar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom));z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border:1px solid #dce5f5;border-radius:15px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);box-shadow:0 9px 24px rgba(20,42,84,.09)}
+.exam-submit-bar>span{font-size:11px;font-weight:800;color:#53627b}
+.exam-result-card{display:grid;justify-items:center;text-align:center;gap:10px}
+.exam-result-card.passed{background:linear-gradient(135deg,#e9f9f0,#fff)}
+.exam-result-card.not-passed{background:linear-gradient(135deg,#fff5e9,#fff)}
+.exam-result-card .eyebrow{font-size:9px;letter-spacing:.14em;color:#315fe0;font-weight:900}
+.exam-score{font:900 54px Manrope;letter-spacing:-.06em;color:#2457d6}
+.exam-result-card.passed .exam-score{color:#16865c}
+.exam-review{display:grid;gap:11px}
+.exam-review>h2{margin:0;font:800 20px Manrope;color:#1a2d50}
+.exam-review>p{margin:0;color:#74829a;font-size:12px}
+.exam-review-item{padding:15px;border:1px solid #e5eaf3;border-radius:14px;background:#fff}
+.exam-review-item.correct{border-left:4px solid #21a36d}
+.exam-review-item.incorrect{border-left:4px solid #e19b40}
+.exam-review-item p{margin:5px 0;color:#53627b;font-size:12px;line-height:1.5}
+.exam-review-item small{display:block;margin-top:9px;color:#7b879b;font-size:11px;line-height:1.6}
+.exam-history{display:grid;gap:9px;padding:17px;border:1px solid #e5eaf3;border-radius:16px;background:#fff}
+.exam-history h2{margin:0;font:800 16px Manrope;color:#1a2d50}
+.exam-history>div{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid #eef1f6}
+.exam-history>div span{font-size:11px;color:#7a879c}
+.exam-history>div b{margin-left:auto;font:800 15px Manrope;color:#2457d6}
+.exam-history>div small{font-size:10px;color:#78869d}
+@media(max-width:720px){
+ .stage-example{grid-template-columns:1fr;gap:9px;padding:16px;border-radius:16px}
+ .stage-example-copy h3{font-size:16px}
+ .stage-art{min-height:160px}
+ .exam-lock-card,.exam-start-card,.exam-result-card{padding:18px}
+ .exam-stage-list{grid-template-columns:1fr}
+ .exam-facts{gap:7px}
+ .exam-facts>div{padding:11px 8px}
+ .exam-facts b{font-size:21px}
+ .exam-question-card{padding:15px}
+ .exam-options label{font-size:11px;padding:10px}
+ .exam-submit-bar{bottom:calc(68px + env(safe-area-inset-bottom))}
+ .exam-submit-bar button{min-height:43px;padding:10px 12px;font-size:11px}
+ .exam-running-bar{top:5px}
+}
+@media(prefers-reduced-motion:reduce){.exam-question-card{animation:none!important}.exam-options label{transition:none!important}}
