@@ -376,3 +376,24 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .brand{font-size:15px}
   .topbar{gap:7px}
 }
+
+
+/* Student learning progression: submission unlocks the next lesson without waiting for marking. */
+.learning-heading p{max-width:560px}
+.stage-grid{scrollbar-width:none}
+.stage-grid::-webkit-scrollbar{display:none}
+@media(max-width:720px){
+ .stage-grid{
+  display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;
+  scroll-padding-inline:14px;gap:12px;padding:3px 14px 14px;
+  margin-inline:-15px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+ }
+ .stage-card{flex:0 0 min(78vw,270px);min-height:142px;scroll-snap-align:start}
+ .stage-card:focus-visible{outline-offset:-3px}
+ .stage-foot{font-size:11px}
+ .lesson-navigation{position:sticky;bottom:82px;z-index:12;background:rgba(247,250,255,.78);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:10px;box-shadow:0 10px 28px rgba(17,38,82,.12)}
+ .lesson-navigation button{min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){
+ .stage-card,.lesson-navigation,.mobile-app-nav{transition:none!important;scroll-behavior:auto!important}
+}
