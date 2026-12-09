@@ -26,7 +26,7 @@ export async function GET() {
   const myClass = user.classCodeId
     ? await db.classCode.findFirst({
         where: { id: user.classCodeId, active: true },
-        select: { id: true, className: true, teacher: { select: { name: true } } }
+        select: { id: true, code: true, className: true, teacher: { select: { name: true } } }
       })
     : null;
   return NextResponse.json({ codes, myClass });
