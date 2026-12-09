@@ -35,6 +35,8 @@ You are the independent design assessor for OLISKEY Canva Academy. Assess the st
 
 LESSON: ${task.title}
 LESSON SUMMARY: ${task.summary}
+LEARNING OBJECTIVES:
+${task.objectives.map((objective) => "- " + objective).join("\n")}
 WHAT THE STUDENT WAS TAUGHT:
 ${task.steps.map((step, index) => `${index + 1}. ${step}`).join("\n")}
 DESIGN TASK: ${task.brief}
