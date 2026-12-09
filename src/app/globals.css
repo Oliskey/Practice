@@ -677,3 +677,91 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(prefers-reduced-motion:reduce){
  .teacher-hero,.teacher-panel,.teacher-nav button{animation:none!important;transition:none!important}
 }
+
+
+/* Teacher dashboard: vivid cards, polished depth and calm motion */
+.teacher-home .teacher-hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:linear-gradient(118deg,#10234c 0%,#174bb2 58%,#3479ed 100%);
+  border:1px solid #2d5db5;border-radius:24px;padding:30px 34px;
+  box-shadow:0 18px 42px rgba(24,67,151,.18);
+}
+.teacher-home .teacher-hero:before,.teacher-home .teacher-hero:after{
+  content:"";position:absolute;z-index:-1;border-radius:50%;pointer-events:none;
+}
+.teacher-home .teacher-hero:before{width:250px;height:250px;right:8%;top:-155px;background:rgba(255,255,255,.13);filter:blur(1px)}
+.teacher-home .teacher-hero:after{width:170px;height:170px;right:25%;bottom:-125px;background:rgba(96,221,255,.18);filter:blur(2px)}
+.teacher-home .teacher-hero h2{color:#fff;max-width:560px;font-size:clamp(23px,3vw,34px);letter-spacing:-.045em}
+.teacher-home .teacher-hero p{color:rgba(255,255,255,.78);max-width:540px}
+.teacher-home .teacher-hero-kicker{color:#a9d5ff}
+.teacher-home .teacher-hero-mark{color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(4,16,45,.16);backdrop-filter:blur(12px)}
+.teacher-stats{gap:15px;margin:20px 0 22px}
+.teacher-stats article{
+  position:relative;isolation:isolate;overflow:hidden;display:grid;gap:7px;
+  min-height:145px;padding:19px 20px;border:1px solid transparent;border-radius:18px;
+  box-shadow:0 9px 25px rgba(24,42,79,.07);
+  transition:transform .24s ease,box-shadow .24s ease,filter .24s ease;
+}
+.teacher-stats article:after{content:"";position:absolute;z-index:-1;width:120px;height:120px;border-radius:50%;right:-35px;top:-45px;background:rgba(255,255,255,.23)}
+.teacher-stats article:nth-child(1){background:linear-gradient(135deg,#e5efff,#cbdcff);border-color:#c8d9ff;color:#183e91}
+.teacher-stats article:nth-child(2){background:linear-gradient(135deg,#fff1d9,#ffdda0);border-color:#ffe0a9;color:#88520a}
+.teacher-stats article:nth-child(3){background:linear-gradient(135deg,#dcf8eb,#b8eed4);border-color:#c1efd9;color:#126b4a}
+.teacher-stats article small,.teacher-stats article>span:last-child{color:inherit;opacity:.78}
+.teacher-stats article b{font:800 34px Manrope,sans-serif;color:inherit;letter-spacing:-.04em}
+.teacher-stats .teacher-stat-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:rgba(255,255,255,.62);font-size:17px}
+.teacher-stats article:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(24,42,79,.13);filter:saturate(1.08)}
+.teacher-home .teacher-panel,.teacher-page .teacher-panel{
+  border:1px solid #e2e9f4;border-radius:19px;
+  box-shadow:0 8px 28px rgba(24,42,79,.045);
+  transition:box-shadow .22s ease,border-color .22s ease;
+}
+.teacher-home .teacher-panel:hover,.teacher-page .teacher-panel:hover{border-color:#cbd8ef;box-shadow:0 13px 34px rgba(24,42,79,.075)}
+.teacher-home .teacher-section-heading h2,.teacher-page-intro h1{letter-spacing:-.035em}
+.teacher-home .teacher-priority{border-top:3px solid #f0b34d}
+.teacher-home .teacher-panel:not(.teacher-priority){border-top:3px solid #4e83e8}
+.teacher-page-intro{padding:8px 0 5px}
+.teacher-filter-summary span{border-radius:999px;background:#edf3ff;color:#214da7;padding:9px 13px;font-weight:800}
+.teacher-filter-summary span:nth-child(2){background:#fff2dd;color:#935a0c}
+.teacher-filter-summary span:nth-child(3){background:#e6f7ee;color:#16734f}
+.teacher-page .submission-row{transition:background .18s ease,padding .18s ease;border-radius:12px;padding:14px 10px}
+.teacher-page .submission-row:hover{background:#f7f9ff;padding-left:14px;padding-right:14px}
+.teacher-page .student-progress-row{transition:background .18s ease;border-radius:10px;padding-left:8px;padding-right:8px}
+.teacher-page .student-progress-row:hover{background:#f7f9ff}
+.teacher-nav{backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35)}
+.teacher-nav button{transition:color .2s ease,background .2s ease,transform .2s ease}
+.teacher-nav button:active{transform:scale(.96)}
+.teacher-home .teacher-hero,.teacher-home .teacher-stats article,.teacher-home .teacher-panel,
+.teacher-page-intro,.teacher-filter-summary,.teacher-page .teacher-panel{
+  animation:teacher-rise .55s cubic-bezier(.2,.75,.25,1) both;
+}
+.teacher-home .teacher-stats article:nth-child(2){animation-delay:70ms}
+.teacher-home .teacher-stats article:nth-child(3){animation-delay:140ms}
+.teacher-home .teacher-priority{animation-delay:120ms}
+.teacher-home .teacher-panel:last-child{animation-delay:190ms}
+.teacher-page .teacher-panel{animation-delay:90ms}
+@keyframes teacher-rise{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.student-class-banner{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0;
+  padding:11px 15px;border:1px solid #dce8ff;border-radius:13px;
+  background:linear-gradient(100deg,#edf4ff,#f5f8ff);color:#183c83;
+}
+.student-class-banner>span{font-size:9px;letter-spacing:.14em;font-weight:900;color:#5573ae}
+.student-class-banner>b{font-size:13px}
+.student-class-banner>small{margin-left:auto;color:#637594;font-size:11px}
+@media(max-width:720px){
+ .teacher-home .teacher-hero{padding:23px 20px;border-radius:19px}
+ .teacher-home .teacher-hero-mark{right:17px;top:18px}
+ .teacher-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .teacher-stats article{min-height:126px;padding:14px;border-radius:15px}
+ .teacher-stats article b{font-size:28px}
+ .teacher-stats article>span:last-child{font-size:10px}
+ .teacher-home .teacher-panel,.teacher-page .teacher-panel{padding:16px}
+ .student-class-banner{gap:7px;padding:10px 12px}
+ .student-class-banner>small{width:100%;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .teacher-home .teacher-hero,.teacher-home .teacher-stats article,.teacher-home .teacher-panel,
+ .teacher-page-intro,.teacher-filter-summary,.teacher-page .teacher-panel{animation:none!important}
+ .teacher-stats article,.teacher-home .teacher-panel,.teacher-page .teacher-panel,
+ .teacher-page .submission-row,.teacher-page .student-progress-row,.teacher-nav button{transition:none!important}
+}
