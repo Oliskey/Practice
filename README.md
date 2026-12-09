@@ -17,10 +17,13 @@ A six-stage graphic design learning platform for children, with exactly 18 pract
 7. Run `npm run dev`.
 
 ## Vercel setup
-Add `DATABASE_URL`, `AUTH_SECRET`, and `TEACHER_SETUP_CODE` to the Vercel project's Production, Preview and Development environments. Connect a private Vercel Blob store and ensure `BLOB_READ_WRITE_TOKEN` is present. Deploy after environment variables are saved.
+Add `DATABASE_URL`, `AUTH_SECRET`, and `TEACHER_SETUP_CODE` to the Vercel project's Production, Preview and Development environments. Add `GMAIL_USER` and `GMAIL_APP_PASSWORD` for password recovery email. Deploy after environment variables are saved.
 
-## First login
-Use Create account → Teacher once, with the private `TEACHER_SETUP_CODE`. The first teacher creates class codes in the Teacher dashboard. Students register using a class code. Only Student and Teacher roles exist.
+## Account creation
+Choose Student or Teacher on the Create account screen.
+- Students can register with or without a class code. If they have a valid active code, they are added to that class. They can join a class later.
+- Teachers need the private `TEACHER_SETUP_CODE` from the academy owner. Never share this code publicly.
+- Both account types can sign in after successful registration. Only Student and Teacher roles exist.
 
 ## Marking
 The teacher marks seven criteria: creativity (25), colour and contrast (15), typography (15), layout and alignment (15), message and purpose (15), originality (10), presentation and neatness (5). The pass mark is 75/100. All three assignments in a stage must be approved before the next stage unlocks.
@@ -36,4 +39,4 @@ Only PNG, JPG, WEBP and PDF files up to 4 MB are accepted. Files are stored in a
 5. Redeploy the project. The build runs `prisma db push` automatically when `DATABASE_URL` exists, creating the academy tables.
 6. Never commit the connection string to GitHub or paste it into public messages.
 
-The academy's private Vercel Blob store and `BLOB_READ_WRITE_TOKEN` are already connected. `AUTH_SECRET` and `TEACHER_SETUP_CODE` are also stored as encrypted Vercel environment variables.
+The academy's private Vercel Blob store and `BLOB_READ_WRITE_TOKEN` are already connected. `AUTH_SECRET` and `TEACHER_SETUP_CODE` are stored as encrypted Vercel environment variables.
