@@ -427,3 +427,67 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #top,#learning-path,#lesson-workspace,#submit-work{scroll-margin-top:96px}
 @media(max-width:720px){.stage-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stage-card{min-height:148px;padding:14px;border-radius:18px}.stage-card b{font-size:14px}.task-link{min-height:58px!important;padding:10px!important;border-radius:14px!important}.mobile-app-nav a{min-width:0;flex:1}.mobile-app-nav a span{display:block;font-size:18px;line-height:1.1}.mobile-app-nav a{font-size:10px}.mobile-app-nav{z-index:80;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}}
 @media(prefers-reduced-motion:reduce){.stage-card,.task-link{transition:none!important}}
+
+
+/* Dedicated student pages: no in-page anchor navigation */
+.academy-page{width:100%;min-height:calc(100dvh - 170px);animation:academy-page-enter .28s cubic-bezier(.2,.75,.25,1) both}
+@keyframes academy-page-enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.page-intro{display:flex;flex-direction:column;align-items:flex-start;gap:9px;margin:26px 0 22px;padding:26px 28px;border-radius:24px;background:linear-gradient(115deg,#102b66 0%,#174fbd 58%,#2479f2 100%);color:#fff;box-shadow:0 18px 38px rgba(22,76,180,.22)}
+.page-intro .eyebrow{color:#b9d5ff;margin:0;font-weight:900;letter-spacing:.13em}
+.page-intro h1{margin:0;color:#fff;font-size:clamp(26px,4vw,38px);letter-spacing:-.045em}
+.page-intro p{margin:0;max-width:660px;color:#e5efff;font-size:14px;line-height:1.65}
+.page-progress{margin-top:4px;padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;font-size:12px;font-weight:800}
+.stages-page .stage-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0 0 26px;overflow:visible;padding:0}
+.stages-page .stage-card{display:flex;flex-direction:column;align-items:flex-start;min-height:205px;padding:23px;border:0!important;border-radius:23px;color:#fff!important;box-shadow:0 14px 28px rgba(18,42,87,.14)!important;text-align:left}
+.stages-page .stage-card:nth-child(6n+1){background:linear-gradient(140deg,#1758e8,#438dff)!important}
+.stages-page .stage-card:nth-child(6n+2){background:linear-gradient(140deg,#008d77,#20c9a5)!important}
+.stages-page .stage-card:nth-child(6n+3){background:linear-gradient(140deg,#ed7100,#ffb52e)!important}
+.stages-page .stage-card:nth-child(6n+4){background:linear-gradient(140deg,#6532d5,#a45af7)!important}
+.stages-page .stage-card:nth-child(6n+5){background:linear-gradient(140deg,#df2850,#ff765e)!important}
+.stages-page .stage-card:nth-child(6n){background:linear-gradient(140deg,#007dbb,#20c6ed)!important}
+.stages-page .stage-card .stage-number{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.2);color:#fff;font-size:15px;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.stages-page .stage-card b{margin:19px 0 7px;color:#fff;font-size:20px}
+.stages-page .stage-card small{color:rgba(255,255,255,.94);font-size:13px}
+.stages-page .stage-foot{margin-top:auto;padding-top:17px;color:#fff;font-size:12px;font-weight:900}
+.stages-page .stage-card.locked{filter:saturate(.7)!important;opacity:.62}
+.stages-page .stage-card.active{outline:3px solid #102b66;outline-offset:3px}
+.stages-page .stage-card:after{width:150px;height:150px;right:-48px;bottom:-65px;background:rgba(255,255,255,.15)}
+.academy-nav{position:sticky;top:82px;z-index:45;display:flex;justify-content:center;gap:7px;width:max-content;max-width:100%;margin:16px auto 25px;padding:7px;border:1px solid rgba(255,255,255,.92);border-radius:20px;background:rgba(247,250,255,.82);box-shadow:0 12px 32px rgba(17,42,91,.13),inset 0 1px 0 #fff;backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%)}
+.academy-nav button{display:flex;align-items:center;justify-content:center;gap:9px;min-width:112px;min-height:46px;padding:10px 18px;border:0;border-radius:14px;background:transparent;color:#52627d;font-size:13px;font-weight:850;cursor:pointer;transition:all .18s ease}
+.academy-nav button span{font-size:19px;line-height:1;color:inherit}
+.academy-nav button:hover{background:#e8f0ff;color:#1555d9}
+.academy-nav button.academy-nav-active{background:linear-gradient(115deg,#1558e8,#3685ff);color:#fff;box-shadow:0 7px 18px rgba(30,91,225,.28)}
+.academy-nav button:active{transform:scale(.96)}
+.lessons-page .workspace{margin-top:0}
+.lessons-page .task-sidebar{max-height:calc(100dvh - 180px);overflow:auto}
+.submit-page .practical-challenge{margin:0 0 20px;background:linear-gradient(145deg,#eaf2ff,#fff 78%);border:1px solid #c9dcff}
+.submit-page .submit-page-form{max-width:850px;margin:0 auto 28px}
+.submit-page .submit-box{margin-top:0;border:1px solid #d5e2f8;border-radius:22px;background:#fff;box-shadow:0 14px 34px rgba(18,48,105,.09)}
+.submit-page .submit-box h3{font-size:22px;color:#112b61}
+.submit-page .submit-box .primary{min-height:50px;font-weight:900}
+.home-page .student-overview{padding-bottom:12px}
+.home-page .continue-card{margin-bottom:12px}
+.home-page .student-overview .learning-heading{display:none}
+.home-page .continue-button{background:#fff}
+@media(max-width:720px){
+ .academy-page{min-height:calc(100dvh - 155px);padding-bottom:94px}
+ .page-intro{margin:15px 0 17px;padding:21px 19px;border-radius:20px}
+ .page-intro h1{font-size:27px}
+ .page-intro p{font-size:12px}
+ .stages-page .stage-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-inline:0;padding:0}
+ .stages-page .stage-card{min-height:174px;padding:15px;border-radius:18px}
+ .stages-page .stage-card b{font-size:16px;margin-top:14px}
+ .stages-page .stage-card small{font-size:11px}
+ .stages-page .stage-foot{font-size:10px;padding-top:12px}
+ .academy-nav{position:fixed;top:auto;bottom:calc(8px + env(safe-area-inset-bottom));left:10px;right:10px;width:auto;max-width:none;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:7px 5px;border-radius:21px}
+ .academy-nav button{min-width:0;min-height:53px;flex-direction:column;gap:3px;padding:5px 2px;border-radius:14px;font-size:10px}
+ .academy-nav button span{font-size:20px}
+ .academy-nav button.academy-nav-active{box-shadow:0 5px 13px rgba(30,91,225,.24)}
+ .lessons-page .workspace{padding-bottom:6px}
+ .lessons-page .task-sidebar{max-height:none}
+ .submit-page .submit-page-form{margin-bottom:22px}
+ .home-page{padding-bottom:20px}
+}
+@media(min-width:721px){.app-shell{padding-bottom:30px}.academy-nav{margin-top:18px}}
+@media(max-width:380px){.stages-page .stage-card{min-height:165px;padding:12px}.academy-nav button{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.academy-page{animation:none}}
