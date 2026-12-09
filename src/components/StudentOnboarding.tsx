@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { stages } from "@/lib/course";
 
 const GUIDE_KEY = "oliskey-canva-academy-guide-v1";
@@ -18,6 +18,11 @@ export default function StudentOnboarding({ unlocked, onStart }: { unlocked: boo
     } catch {
       setOpen(true);
     }
+  }, []);
+
+  const closeGuide = useCallback(() => {
+    try { window.localStorage.setItem(GUIDE_KEY, "done"); } catch {}
+    setOpen(false);
   }, []);
 
   useEffect(() => {
@@ -48,7 +53,7 @@ export default function StudentOnboarding({ unlocked, onStart }: { unlocked: boo
     }
     document.addEventListener("keydown", handleKeys);
     return () => document.removeEventListener("keydown", handleKeys);
-  }, [open]);
+  }, [open, closeGuide]);
 
   const firstAvailable = Math.max(0, unlocked.findIndex(Boolean));
   const activeStage = unlocked[selectedStage] ? selectedStage : firstAvailable;
@@ -57,11 +62,6 @@ export default function StudentOnboarding({ unlocked, onStart }: { unlocked: boo
     try { window.localStorage.setItem(GUIDE_KEY, "done"); } catch {}
     setOpen(false);
     onStart(stages[activeStage].tasks[0].id);
-  }
-
-  function closeGuide() {
-    try { window.localStorage.setItem(GUIDE_KEY, "done"); } catch {}
-    setOpen(false);
   }
 
   return <>
