@@ -849,3 +849,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .exam-running-bar{top:5px}
 }
 @media(prefers-reduced-motion:reduce){.exam-question-card{animation:none!important}.exam-options label{transition:none!important}}
+
+
+/* Fair marking guidance and six-item mobile navigation */
+.rubric-guidance{margin:8px 0 14px;padding:12px 14px;border-left:3px solid #4b7de5;border-radius:0 10px 10px 0;background:#f1f5ff;color:#52627b;font-size:11px;line-height:1.6}
+@media(max-width:720px){.academy-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;padding:6px 4px}.academy-nav button{font-size:9px;min-width:0;padding:5px 1px}.academy-nav button span{font-size:18px}}
