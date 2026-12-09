@@ -53,8 +53,8 @@ export async function POST(req: Request) {
     });
     const review = finalExamQuestions.map(question => ({
       id: question.id, stage: question.stage, prompt: question.prompt,
-      options: question.options, correctAnswer: question.answer,
-      selectedAnswer: Number(answers[question.id] ?? -1),
+      options: question.options, correctAnswer: question.options[question.answer],
+      selectedAnswer: String(answers[question.id] ?? ""),
       explanation: question.explanation,
       correct: String(answers[question.id] ?? "") === question.options[question.answer]
     }));
