@@ -11,7 +11,7 @@ async function examAccess(userId: string) {
     select: { id: true }
   });
   if (!activeClass) return { allowed: false, completed: 0 };
-  const completed = await db.submission.count({ where: { userId } });
+  const completed = await db.submission.count({ where: { userId, status: "APPROVED" } });
   return { allowed: completed >= 18, completed };
 }
 
