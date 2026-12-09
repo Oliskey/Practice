@@ -867,3 +867,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .password-field input{width:100%;padding-right:68px!important}
 .password-field .password-visibility{position:absolute;right:10px;top:50%;transform:translateY(-50%);min-height:32px;padding:5px 9px;border:0;border-radius:8px;background:#edf2fb;color:#3157a4;font-size:11px;font-weight:800;cursor:pointer}
 .password-field .password-visibility:focus-visible{outline:2px solid #3157d5;outline-offset:2px}
+
+
+/* Google sign-in */
+.google-signin{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;min-height:48px;padding:12px 16px;border:1px solid #dce3ee;border-radius:11px;background:#fff;color:#26354f;font-size:13px;font-weight:800;transition:background .18s,border-color .18s,box-shadow .18s}
+.google-signin:hover{background:#f8faff;border-color:#b9c9e8;box-shadow:0 5px 16px rgba(26,52,98,.07)}
+.google-signin svg{width:19px;height:19px;flex:0 0 19px}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:17px 0;color:#8994a7;font-size:10px}
+.auth-divider:before,.auth-divider:after{content:"";height:1px;flex:1;background:#e8edf4}
