@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     }
     const code = await db.classCode.findFirst({
       where: { id: classCodeId, active: true, teacherId: { not: null } },
-      select: { id: true, className: true, teacher: { select: { name: true } } }
+      select: { id: true, code: true, className: true, teacher: { select: { name: true } } }
     });
     if (!code) return NextResponse.json({ error: "That class is not available. Ask your teacher to activate it." }, { status: 404 });
     const updated = await db.user.update({
