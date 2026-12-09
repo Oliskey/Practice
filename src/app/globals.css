@@ -507,3 +507,76 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .submit-page .upload-field{background:linear-gradient(120deg,#e9f2ff,#f7fbff);border:2px dashed #5590ff}
 .submit-page .submit-box input:focus,.submit-page .submit-box textarea:focus{border-color:#2369f2;box-shadow:0 0 0 3px rgba(35,105,242,.13)}
 @media(max-width:720px){.lessons-page .task-group{flex:0 0 230px}.lessons-page .task-link{min-height:45px!important}}
+
+
+/* Student profile, achievements and account controls */
+.profile-shortcut{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:8px 13px;border:1px solid #c8d9fb;border-radius:13px;background:linear-gradient(120deg,#eaf2ff,#fff);color:#1454c8;font-size:12px;font-weight:900;cursor:pointer}
+.profile-shortcut b{font-size:16px}
+.profile-page{padding-bottom:28px}
+.profile-identity{display:flex;align-items:center;gap:17px;padding:22px 25px;margin:0 0 17px;border:1px solid #dce7fa;border-radius:22px;background:linear-gradient(120deg,#fff,#eff5ff);box-shadow:0 9px 24px rgba(22,59,130,.06)}
+.profile-avatar-large{display:grid;place-items:center;flex:0 0 66px;height:66px;border-radius:21px;background:linear-gradient(135deg,#1558e8,#41a0ff);color:#fff;font-size:27px;font-weight:950;box-shadow:0 8px 18px rgba(21,88,232,.25)}
+.profile-identity h2{margin:0 0 4px;color:#142f69;font-size:20px}
+.profile-identity p{margin:0 0 4px;color:#536785;font-size:13px}
+.profile-identity span{color:#2866cb;font-size:11px;font-weight:850}
+.profile-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.profile-metrics article{display:flex;flex-direction:column;gap:7px;min-height:108px;padding:17px;border:1px solid #d9e5fa;border-radius:18px;background:linear-gradient(145deg,#eaf2ff,#fff 82%);box-shadow:0 6px 16px rgba(22,59,130,.05)}
+.profile-metrics article:nth-child(2){background:linear-gradient(145deg,#e2fff4,#fff 82%);border-color:#bcebd9}
+.profile-metrics article:nth-child(3){background:linear-gradient(145deg,#fff3df,#fff 82%);border-color:#ffe0ad}
+.profile-metrics article:nth-child(4){background:linear-gradient(145deg,#f3eaff,#fff 82%);border-color:#e2d0ff}
+.profile-metrics small{color:#51627f;font-size:11px;font-weight:800}
+.profile-metrics b{color:#123b91;font-size:27px;line-height:1.05}
+.profile-metrics article:nth-child(2) b{color:#087558}
+.profile-metrics article:nth-child(3) b{color:#9b5700}
+.profile-metrics article:nth-child(4) b{color:#6736b5}
+.profile-metrics span{color:#60718e;font-size:10px}
+.profile-panel{margin:0 0 16px;padding:22px;border:1px solid #dce6f6;border-radius:21px;background:#fff;box-shadow:0 8px 22px rgba(19,49,103,.055)}
+.profile-panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
+.profile-panel-heading .eyebrow{margin:0 0 5px;color:#2868d5;font-size:10px;font-weight:950;letter-spacing:.12em}
+.profile-panel-heading h2{margin:0;color:#142f69;font-size:19px}
+.profile-panel-heading>b{color:#1558d5;font-size:15px}
+.profile-progress-track,.profile-stage-track{height:9px;overflow:hidden;border-radius:99px;background:#e8eef9}
+.profile-progress-track i,.profile-stage-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#1458e8,#25a8ff);transition:width .35s ease}
+.profile-panel>.muted{font-size:12px;margin:9px 0 17px}
+.profile-stage-list{display:grid;gap:14px}
+.profile-stage-row{display:grid;grid-template-columns:minmax(140px,1fr) minmax(100px,1.4fr);align-items:center;gap:16px}
+.profile-stage-row>div:first-child{display:flex;flex-direction:column;gap:3px}
+.profile-stage-row b{color:#213c70;font-size:12px}
+.profile-stage-row small{color:#73819a;font-size:10px}
+.profile-stage-track{height:7px}
+.profile-stage-track i{background:linear-gradient(90deg,#08a67d,#52d8a9)}
+.profile-results{display:grid;gap:0}
+.profile-result-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:13px 0;border-bottom:1px solid #edf1f7}
+.profile-result-row:last-child{border-bottom:0}
+.profile-result-row>div{display:flex;flex-direction:column;gap:3px}
+.profile-result-row b{color:#203b70;font-size:12px}
+.profile-result-row small{color:#7a879b;font-size:10px}
+.profile-result-row strong{font-size:14px}
+.profile-result-row>span{font-size:10px;font-weight:850}
+.result-pass{color:#07936d}.result-fail{color:#d24b43}
+.profile-logout{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:19px 22px;border:1px solid #ffd6d6;border-radius:19px;background:linear-gradient(110deg,#fff2f2,#fff)}
+.profile-logout b{color:#873333;font-size:14px}
+.profile-logout p{margin:4px 0 0;color:#8a6262;font-size:11px}
+.logout-button{display:flex;align-items:center;gap:10px;min-height:43px;padding:10px 17px;border:0;border-radius:13px;background:linear-gradient(120deg,#d83242,#f15a60);color:white;font-size:12px;font-weight:900;box-shadow:0 7px 16px rgba(216,50,66,.2);cursor:pointer}
+.achievement-strip{margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.achievement-strip .eyebrow{color:#2769d8!important}
+@media(max-width:720px){
+ .profile-page{padding-bottom:100px}
+ .profile-identity{padding:16px;border-radius:18px}
+ .profile-avatar-large{flex-basis:54px;height:54px;border-radius:17px}
+ .profile-identity h2{font-size:17px}
+ .profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .profile-metrics article{min-height:94px;padding:13px;border-radius:15px}
+ .profile-metrics b{font-size:24px}
+ .profile-panel{padding:16px;border-radius:18px}
+ .profile-panel-heading h2{font-size:17px}
+ .profile-stage-row{grid-template-columns:minmax(0,1fr) minmax(65px,.75fr);gap:9px}
+ .profile-stage-row small{font-size:9px}
+ .profile-result-row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}
+ .profile-result-row>span{grid-column:1/-1}
+ .profile-logout{align-items:flex-start;flex-direction:column;padding:16px}
+ .logout-button{width:100%;justify-content:center}
+ .academy-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .academy-nav button{font-size:9px}
+ .academy-nav button span{font-size:18px}
+}
+@media(max-width:380px){.academy-nav button{font-size:8px;padding-inline:0}.profile-metrics b{font-size:21px}}
